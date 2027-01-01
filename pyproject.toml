@@ -20,15 +20,15 @@ classifiers = [
 dependencies = ["python-fasthtml>=0.12"]
 
 [project.optional-dependencies]
-dev = ["nbdev>=3.3", "httpx"]
+dev = ["fastship>=0.1.56; python_version >= '3.11'", "httpx"]
 
 [project.urls]
 Repository = "https://github.com/vedicreader/fhoat"
 Documentation = "https://vedicreader.github.io/fhoat/"
 
-[project.entry-points.nbdev]
-fhoat = "fhoat._modidx:d"
 
+[project.entry-points.fastship]
+fhoat = "fhoat._modidx:d"
 [tool.setuptools.dynamic]
 version = {attr = "fhoat.__version__"}
 
@@ -38,6 +38,13 @@ include = ["fhoat"]
 [tool.setuptools.package-data]
 fhoat = ["static/*"]
 
-[tool.nbdev]
-jupyter_hooks = false
-custom_sidebar = false
+[tool.fastship]
+ship-path = "nbs"
+jupyter-hooks = false
+math = "dollars"
+title = "fhoat"
+site-url = "https://vedicreader.github.io/fhoat"
+description = "Oat UI for FastHTML: a drop-in for Pico"
+open-graph = true
+twitter-card = true
+toc = true
